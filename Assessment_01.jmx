@@ -11,7 +11,7 @@
     <hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Assessment_01">
         <stringProp name="TestPlan.comments">Planit Technical Assessment – Performance </stringProp>
-        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.num_threads">3</intProp>
         <intProp name="ThreadGroup.ramp_time">10</intProp>
         <longProp name="ThreadGroup.duration">300</longProp>
         <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
@@ -56,7 +56,7 @@
           <boolProp name="CounterConfig.per_user">false</boolProp>
         </CounterConfig>
         <hashTree/>
-        <OnceOnlyController guiclass="OnceOnlyControllerGui" testclass="OnceOnlyController" testname="Once Only Controller" enabled="true"/>
+        <OnceOnlyController guiclass="OnceOnlyControllerGui" testclass="OnceOnlyController" testname="Once Only Controller"/>
         <hashTree>
           <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="T01_Launch_URL_${__threadNum}__${__time(yyyyMMdd-HHmmss)}" enabled="true">
             <intProp name="HTTPSampler.connect_timeout">5000</intProp>
@@ -99,17 +99,36 @@
             <boolProp name="TransactionController.includeTimers">false</boolProp>
           </TransactionController>
           <hashTree/>
-          <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Uniform Random Timer" enabled="true">
+          <PreciseThroughputTimer guiclass="TestBeanGUI" testclass="PreciseThroughputTimer" testname="Precise Throughput Timer">
+            <doubleProp>
+              <name>allowedThroughputSurplus</name>
+              <value>1.0</value>
+              <savedValue>0.0</savedValue>
+            </doubleProp>
+            <intProp name="batchSize">1</intProp>
+            <intProp name="batchThreadDelay">0</intProp>
+            <longProp name="duration">300</longProp>
+            <intProp name="exactLimit">10000</intProp>
+            <longProp name="randomSeed">0</longProp>
+            <doubleProp>
+              <name>throughput</name>
+              <value>30.0</value>
+              <savedValue>0.0</savedValue>
+            </doubleProp>
+            <intProp name="throughputPeriod">60</intProp>
+          </PreciseThroughputTimer>
+          <hashTree/>
+          <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Uniform Random Timer">
             <stringProp name="ConstantTimer.delay">150</stringProp>
             <stringProp name="RandomTimer.range">50</stringProp>
           </UniformRandomTimer>
           <hashTree/>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="T02_Search_Term__${__threadNum}__${currentIterationTerm}" enabled="true">
-            <stringProp name="TestPlan.comments">/?origin=funnel_home_website&amp;t=h_&amp;ia=web   </stringProp>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="T02_Search_Term__${__threadNum}__${currentIterationTerm}">
+            <stringProp name="TestPlan.comments">/?origin=funnel_home_website&amp;t=h_&amp;q=${currentIterationTerm}&amp;ia=web</stringProp>
             <intProp name="HTTPSampler.connect_timeout">5000</intProp>
             <intProp name="HTTPSampler.response_timeout">10000</intProp>
             <stringProp name="HTTPSampler.domain">duckduckgo.com</stringProp>
-            <stringProp name="HTTPSampler.path">/?origin=funnel_home_website&amp;t=h_&amp;q=${currentIterationTerm}&amp;ia=web</stringProp>
+            <stringProp name="HTTPSampler.path">/?origin=funnel_home_website&amp;t=h_&amp;ia=web</stringProp>
             <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
             <stringProp name="HTTPSampler.method">GET</stringProp>
             <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
@@ -151,25 +170,6 @@ vars.put(&quot;currentIterationTerm&quot;, partialTerm)
 log.info(&quot;Typing simulation: &quot; + partialTerm)</stringProp>
               <stringProp name="scriptLanguage">groovy</stringProp>
             </JSR223PreProcessor>
-            <hashTree/>
-            <PreciseThroughputTimer guiclass="TestBeanGUI" testclass="PreciseThroughputTimer" testname="Precise Throughput Timer" enabled="true">
-              <doubleProp>
-                <name>allowedThroughputSurplus</name>
-                <value>1.0</value>
-                <savedValue>0.0</savedValue>
-              </doubleProp>
-              <intProp name="batchSize">1</intProp>
-              <intProp name="batchThreadDelay">0</intProp>
-              <longProp name="duration">300</longProp>
-              <intProp name="exactLimit">10000</intProp>
-              <longProp name="randomSeed">0</longProp>
-              <doubleProp>
-                <name>throughput</name>
-                <value>30.0</value>
-                <savedValue>0.0</savedValue>
-              </doubleProp>
-              <intProp name="throughputPeriod">60</intProp>
-            </PreciseThroughputTimer>
             <hashTree/>
             <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor" enabled="true">
               <stringProp name="JSONPostProcessor.referenceNames">output</stringProp>
